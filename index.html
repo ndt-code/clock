@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Study Clock</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Cpath d='M16 7v9l6 4' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></symbol>
+  <symbol id="i-zen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-stat" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10" stroke-width="2.4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.2 4.6a1.8 1.8 0 012.6 0l.6.6a1.8 1.8 0 010 2.6L8.2 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" stroke-width="3.4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6z" fill="currentColor"/><path d="M6 6v12"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6z" fill="currentColor"/><path d="M18 6v12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.6M9.5 2.8h5M12 2.8V6M18 6.6l1.4 1.4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v3.2c0 2.6 4 3.6 4 5.3s-4 2.7-4 5.3v3.2M16 3.5v3.2c0 2.6-4 3.6-4 5.3s4 2.7 4 5.3v3.2"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 21h4M12 5V3"/></symbol>
+  <symbol id="i-pomodoro" viewBox="0 0 24 24"><path d="M12 7.5c5-1.8 8.5 1 8.5 5.6 0 4.3-3.5 7.4-8.5 7.400s-8.5-3.1-8.5-7.400C3.5 8.5 7 5.7 12 7.5z"/><path d="M12 7.5c0-2 .9-3.5 2.6-4.300M12 7.5C10.8 5.7 9.2 5 7.3 5.100M12 7.5c1.2-1.3 2.7-1.8 4.5-1.5"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="3"/><path d="M15.5 10.5l5-2.800v8.600l-5-2.8"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 7h3c4.5 0 6 10 10.5 10h3.500M3.5 17h3c1.7 0 2.9-1.3 4-3M13.5 9.500c1-1.5 2.1-2.5 3.5-2.500h3.500M18 4.500L20.5 7 18 9.500M18 14.500l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11.500V10a3.5 3.5 0 013.5-3.500H20M17.5 4L20 6.5 17.5 9M20 12.500V14a3.5 3.5 0 01-3.5 3.500H4M6.5 20L4 17.5 6.5 15"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M4 11.500V10a3.5 3.5 0 013.5-3.500H20M17.5 4L20 6.5 17.5 9M20 12.500V14a3.5 3.5 0 01-3.5 3.500H4M6.5 20L4 17.5 6.5 15M11 11l1.3-.9V14.2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.2 9.500A8.3 8.3 0 113.7 12M4 4.500v5h5M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500zM15.5 9a4.2 4.2 0 010 6M18 6.500a7.8 7.8 0 010 11"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="orb" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<nav class="glass tabs" aria-label="Chế độ đồng hồ">
+  <button data-mode="clock" aria-label="Đồng hồ" data-tip="Đồng hồ"><svg><use href="#i-clock"/></svg><span>Đồng hồ</span></button>
+  <button data-mode="stopwatch" aria-label="Bấm giờ" data-tip="Bấm giờ"><svg><use href="#i-stopwatch"/></svg><span>Bấm giờ</span></button>
+  <button data-mode="timer" aria-label="Hẹn giờ" data-tip="Hẹn giờ"><svg><use href="#i-timer"/></svg><span>Hẹn giờ</span></button>
+  <button data-mode="alarm" aria-label="Báo thức" data-tip="Báo thức"><svg><use href="#i-alarm"/></svg><span>Báo thức</span></button>
+  <button data-mode="pomodoro" aria-label="Pomodoro" data-tip="Pomodoro"><svg><use href="#i-pomodoro"/></svg><span>Pomodoro</span></button>
+  <button data-mode="event" aria-label="Sự kiện" data-tip="Sự kiện"><svg><use href="#i-event"/></svg><span>Sự kiện</span></button>
+</nav>
+
+<main class="stage">
+  <div class="display numface" id="display" role="timer" aria-live="off">
+    <svg class="dial" id="dial" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="ticks" cx="100" cy="100" r="82" pathLength="240"/>
+      <circle class="breath" cx="100" cy="100" r="74"/>
+      <circle class="track" cx="100" cy="100" r="93"/>
+      <circle class="arc" id="arc" cx="100" cy="100" r="93" pathLength="100"/>
+      <g class="knob"><circle class="pulse" cx="193" cy="100" r="6"/><circle cx="193" cy="100" r="6"/></g>
+    </svg>
+    <div class="head" data-for="pomodoro">
+      <p class="phase" id="phase"></p>
+      <div id="pmTask"></div>
+      <p class="breathword" id="breathWord"></p>
+    </div>
+    <div id="digits"></div>
+    <div class="dots" id="dots" data-for="pomodoro"></div>
+  </div>
+  <p class="sub" id="sub"></p>
+
+  <section class="tool" data-for="stopwatch">
+    <div class="row trio">
+      <button class="btn" id="swReset">Đặt lại</button>
+      <button class="btn primary" id="swToggle">Bắt đầu</button>
+      <button class="btn" id="swLap">Ghi vòng</button>
+    </div>
+    <div class="lapbox"><ol class="list glass laps" id="laps"></ol></div>
+  </section>
+
+  <section class="tool" data-for="timer">
+    <div class="row trio">
+      <button class="btn" id="tmReset">Đặt lại</button>
+      <button class="btn primary" id="tmToggle">Bắt đầu</button>
+      <button class="btn" id="tmPlus">+1 phút</button>
+    </div>
+    <div class="row chips" id="presets"></div>
+  </section>
+
+  <section class="tool" data-for="alarm">
+    <ul class="list glass" id="alarms"></ul>
+    <button class="btn add" data-open="alDlg">+ Thêm báo thức</button>
+  </section>
+
+  <section class="tool" data-for="pomodoro">
+    <div class="row trio">
+      <button class="btn" id="pmReset">Đặt lại</button>
+      <button class="btn primary" id="pmToggle">Bắt đầu</button>
+      <button class="btn" id="pmSkip">Bỏ qua</button>
+    </div>
+    <div class="row chips" id="pmPresets"></div>
+  </section>
+
+  <section class="tool wide" data-for="event">
+    <ul class="cards" id="events"></ul>
+    <button class="btn add" data-open="evDlg">+ Thêm sự kiện</button>
+  </section>
+</main>
+
+<aside class="panel glass" id="music" aria-label="Nhạc">
+  <header><h2>Nhạc</h2><button class="icon" id="muHistory" aria-label="Lịch sử nghe" aria-expanded="false" title="Lịch sử nghe" hidden><svg><use href="#i-history"/></svg></button><button class="icon" data-panel="music" aria-label="Đóng nhạc"><svg><use href="#i-x"/></svg></button></header>
+  <form id="muForm">
+    <div class="row fill">
+      <input class="field grow" id="muUrl" type="text" inputmode="url" placeholder="Dán link nhạc" aria-label="Link nhạc">
+      <button class="btn primary">Phát</button>
+    </div>
+    <input class="field" id="muName" maxlength="60" placeholder="Tên (tùy chọn)" aria-label="Tên">
+    <p class="error" id="muErr" role="alert"></p>
+  </form>
+  <section id="history" hidden>
+    <div class="histhead"><h3>Lịch sử nghe</h3><button class="link" id="muClear" type="button">Xóa lịch sử</button></div>
+    <ul class="list plain" id="tracks"></ul>
+  </section>
+  <div id="player"></div>
+  <section class="ambient">
+    <header><h3>Âm thanh nền</h3><button class="icon" id="ambToggle" type="button"><svg><use href="#i-play"/></svg></button></header>
+    <div id="ambRows"></div>
+  </section>
+  <p class="hint">Hỗ trợ YouTube, Spotify, SoundCloud, Apple Music và link file mp3, ogg, wav, m4a.</p>
+</aside>
+
+<aside class="panel glass" id="todo" aria-label="Việc cần làm">
+  <header><h2>Việc cần làm</h2><button class="icon" data-panel="todo" aria-label="Đóng việc cần làm"><svg><use href="#i-x"/></svg></button></header>
+  <form id="tdForm" class="row fill">
+    <input class="field grow" id="tdText" maxlength="300" placeholder="Thêm việc" aria-label="Việc mới">
+    <button class="btn primary">Thêm</button>
+  </form>
+  <ul class="list plain" id="todos"></ul>
+  <footer><span id="tdCount"></span><button class="link" id="tdClear">Xóa việc đã xong</button></footer>
+</aside>
+
+<div class="dock glass">
+  <button data-panel="music" aria-label="Nhạc" data-tip="Nhạc (M)"><svg><use href="#i-music"/></svg><span>Nhạc</span></button>
+  <button data-panel="todo" aria-label="Việc cần làm" data-tip="Việc cần làm (L)"><svg><use href="#i-todo"/></svg><span>Việc cần làm</span></button>
+  <button id="zenBtn" class="zen-btn" aria-label="Tập trung" data-tip="Chỉ hiện đồng hồ (F)"><svg><use href="#i-zen"/></svg><span class="keep">Tập trung</span></button>
+  <button id="statBtn" aria-label="Thống kê" data-tip="Thống kê (K)"><svg><use href="#i-stat"/></svg></button>
+  <button id="themeBtn" aria-label="Đổi nền đen hoặc trắng" data-tip="Đen / trắng (T)"><svg><use href="#i-theme"/></svg></button>
+  <button id="setBtn" aria-label="Cài đặt" data-tip="Cài đặt (S)"><svg><use href="#i-set"/></svg></button>
+</div>
+
+<button class="zen-exit glass" id="zenExit">Hiện lại các nút (Esc)</button>
+<div class="toast glass" id="toast" role="status" popover="manual"></div>
+
+<dialog class="glass" id="settings" aria-labelledby="setTitle">
+  <header><h2 id="setTitle">Cài đặt</h2><button class="icon" id="setClose" aria-label="Đóng cài đặt"><svg><use href="#i-x"/></svg></button></header>
+  <h3>Hiển thị</h3>
+  <div class="opt"><span>Ngôn ngữ</span><div id="ddLang"></div></div>
+  <div class="opt"><span>Kiểu số</span><div id="ddFont"></div></div>
+  <label class="opt"><span>Chiều cao số</span><input type="range" id="digitHeight" min="70" max="150" step="5"></label>
+  <div class="preview numface" id="preview" aria-hidden="true">10:25</div>
+  <div class="opt"><span>Mặt đồng hồ</span><div id="ddFace"></div></div>
+  <label class="opt"><span>Đồng hồ 24 giờ</span><input type="checkbox" class="switch" data-opt="h24"></label>
+  <label class="opt"><span>Hiện giây</span><input type="checkbox" class="switch" data-opt="seconds"></label>
+  <label class="opt"><span>Hiệu ứng theo chuột</span><input type="checkbox" class="switch" data-opt="mouse"></label>
+  <h3>Âm báo</h3>
+  <div id="toneRows"></div>
+  <label class="opt"><span>Âm lượng</span><input type="range" id="volume" min="0" max="100"></label>
+  <div class="opt"><span>Chuông của bạn</span><label class="btn file">Tải file lên<input type="file" id="toneFile" accept="audio/*"></label></div>
+  <ul class="list plain" id="customTones"></ul>
+  <h3>Pomodoro</h3>
+  <label class="opt"><span>Tự chạy phiên tiếp theo</span><input type="checkbox" class="switch" data-opt="auto"></label>
+  <label class="opt"><span>Hướng dẫn thở và nhắc nghỉ mắt</span><input type="checkbox" class="switch" data-opt="breath"></label>
+  <h3>Thông báo</h3>
+  <div class="opt"><span>Thông báo của trình duyệt</span><button class="btn" id="notifBtn">Bật</button></div>
+  <div class="opt" id="installRow" hidden><span>Cài như một ứng dụng</span><button class="btn" id="installBtn">Cài</button></div>
+  <h3>Phím tắt</h3>
+  <p class="keys"><kbd>Space</kbd> chạy, dừng <kbd>R</kbd> đặt lại <kbd>1</kbd>–<kbd>6</kbd> đổi chế độ <kbd>F</kbd> tập trung <kbd>M</kbd> nhạc <kbd>P</kbd> phát, dừng nhạc <kbd>L</kbd> việc <kbd>K</kbd> thống kê <kbd>T</kbd> đen, trắng <kbd>S</kbd> cài đặt</p>
+</dialog>
+
+<dialog class="glass" id="editor" aria-labelledby="edTitle">
+  <header><h2 id="edTitle"></h2><button class="icon" data-close aria-label="Đóng"><svg><use href="#i-x"/></svg></button></header>
+  <p class="hint" id="edHint"></p>
+  <ul class="edrows" id="edRows"></ul>
+  <button class="btn add block" id="edAdd">+ Thêm mốc</button>
+  <button class="btn primary block" id="edSave">Lưu</button>
+</dialog>
+
+<dialog class="glass" id="alDlg" aria-labelledby="alTitle">
+  <header><h2 id="alTitle">Báo thức mới</h2><button class="icon" data-close aria-label="Đóng"><svg><use href="#i-x"/></svg></button></header>
+  <form class="stack" id="alForm">
+    <div class="row fill">
+      <input type="hidden" id="alTime" value="07:00"><div id="alPick"></div>
+      <input class="field grow" id="alLabel" maxlength="60" placeholder="Nhãn" aria-label="Nhãn báo thức">
+    </div>
+    <div class="days" id="alDays" role="group" aria-label="Lặp lại vào"></div>
+    <button class="btn primary block">Thêm</button>
+  </form>
+</dialog>
+
+<dialog class="glass" id="evDlg" aria-labelledby="evTitle">
+  <header><h2 id="evTitle">Sự kiện mới</h2><button class="icon" data-close aria-label="Đóng"><svg><use href="#i-x"/></svg></button></header>
+  <form class="stack" id="evForm">
+    <input class="field" id="evName" maxlength="80" placeholder="Tên sự kiện" aria-label="Tên sự kiện">
+    <input type="hidden" id="evTime"><div id="evPick"></div>
+    <button class="btn primary block">Thêm</button>
+  </form>
+</dialog>
+
+<dialog class="glass" id="stats" aria-labelledby="stTitle">
+  <header><h2 id="stTitle">Thống kê</h2><button class="icon" data-close aria-label="Đóng"><svg><use href="#i-x"/></svg></button></header>
+  <div class="tiles" id="stTiles"></div>
+  <div class="week">
+    <button class="icon" id="stPrev" aria-label="Tuần trước"><svg><use href="#i-left"/></svg></button>
+    <span id="stRange"></span>
+    <button class="icon" id="stNext" aria-label="Tuần sau"><svg><use href="#i-right"/></svg></button>
+  </div>
+  <div class="chart" id="stChart" role="group" aria-label="Phút tập trung mỗi ngày"></div>
+  <label class="opt"><span>Mục tiêu mỗi ngày (phút)</span><input class="field goalfield" id="goal" inputmode="numeric" autocomplete="off"></label>
+  <h3>Theo việc</h3>
+  <ul class="list plain" id="stTasks"></ul>
+  <p class="hint" id="stEmpty">Chọn việc đang làm trong vòng Pomodoro để biết mỗi việc tốn bao lâu.</p>
+</dialog>
+
+<dialog class="glass ring" id="ring" aria-labelledby="ringTitle">
+  <p id="ringKind"></p>
+  <h2 id="ringTitle"></h2>
+  <div class="row">
+    <button class="btn primary" id="ringStop" autofocus>Tắt chuông</button>
+    <button class="btn" id="ringAlt"></button>
+  </div>
+</dialog>
+<script src="i18n.js"></script>
+<script src="stats.js"></script>
+<script src="ambient.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
